@@ -123,7 +123,20 @@ export default function App() {
                 </div>
               ))}
             </div>
-
+                        <div className="card" style={{ marginBottom: 18 }}>
+              <h2>Know a fair price before you buy or sell</h2>
+              <p>
+                GaariGuru studies used car ads from PakWheels, shows market patterns
+                and estimates an asking price.
+              </p>
+              <h2>Key findings from all ads</h2>
+              <ul>
+                <li>Toyota, Suzuki and Honda have the most ads.</li>
+                <li>Bigger engines tend to go with higher prices (correlation 0.63).</li>
+                <li>Automatic cars have a higher median price than manual cars.</li>
+                <li>A few very expensive cars pull the average above the median.</li>
+              </ul>
+            </div>
             <div className="grid">
               <Card title="Price by brand (most listed)" note={finding(data.brand, "brand")}>
                 <PriceBars rows={data.brand} name="brand" color="#0d9488" />

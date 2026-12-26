@@ -115,6 +115,17 @@ export default function Predict() {
           condition, accidents or paint. Rare and very expensive cars can have large errors.
         </p>
       </section>
+            <section className="card" style={{ marginTop: 16 }}>
+        <h2>How accurate is this estimate?</h2>
+        <p>
+          The Random Forest model was tested on 2,118 ads it had not seen. On average,
+          its estimate was off by 4.35 lakh (MAE).
+        </p>
+        <p className="note">
+          RMSE: 10.86 lakh. R²: 0.962. Cars under 20 lakh have a larger error in percentage
+          terms, and some very expensive cars can be far off.
+        </p>
+      </section>
     </main>
   );
 }
