@@ -5,8 +5,9 @@ import App from "./App.jsx";
 import Explore from "./Explore.jsx";
 import Predict from "./Predict.jsx";
 import Compare from "./Compare.jsx";
+import { Insights, About } from "./Info.jsx";
 
-const PAGES = { Overview: App, "Explore Data": Explore, Predictions: Predict, Compare };
+const PAGES = { Overview: App, "Explore Data": Explore, Predictions: Predict, Compare, "EDA and Insights": Insights, About };
 
 const css = `
 nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; justify-content: center;
