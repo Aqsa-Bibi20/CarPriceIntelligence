@@ -1,0 +1,120 @@
+import { useEffect, useState } from "react";
+
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const lakh = (v) => `${(v / 100000).toFixed(1)} lakh`;
+
+export default function Predict() {
+  const [options, setOptions] = useState({});
+  const [choices, setChoices] = useState({ models: [], variants: [] });
+  const [car, setCar] = useState({
+    brand: "", model: "", variant: "", city: "", fuel_type: "", transmission: "",
+    year: "", mileage_km: "", engine_cc: "",
+  });
+  const [asking, setAsking] = useState("");
+  const [price, setPrice] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch(`${API}/options`).then((r) => r.json()).then(setOptions)
+      .catch(() => setError("Cannot reach the API."));
+  }, []);
+
+  // models depend on the brand, variants depend on the model
+  useEffect(() => {
+    if (!car.brand) return;
+    let current = true;
+  const q = new URLSearchParams({ brand: car.brand, model: car.model, year: car.year || 0 });
+    fetch(`${API}/choices?${q}`).then((r) => r.json())
+      .then((d) => current && setChoices(d))
+      .catch(() => current && setError("Cannot load models."));
+    return () => { current = false; };
+  }, [car.brand, car.model, car.year]);
+
+  const set = (key, value) => {
+    const next = { ...car, [key]: value };
+    if (key === "brand") { next.model = ""; next.variant = ""; }
+    if (key === "model" || key === "year") next.variant = "";
+    setCar(next);
+    setPrice(null);
+  };
+
+  const submit = async () => {
+    setError("");
+    setPrice(null);
+    const needed = ["brand", "model", "city", "fuel_type", "transmission", "year"];
+    if (needed.some((k) => !car[k])) return setError("Please fill all fields marked *.");
+    const body = {
+      ...car,
+      variant: car.variant || "Unknown",
+      year: Number(car.year),
+      mileage_km: car.mileage_km === "" ? null : Number(car.mileage_km),
+      engine_cc: car.engine_cc === "" ? null : Number(car.engine_cc),
+    };
+    try {
+      const res = await fetch(`${API}/predict`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) return setError("Check values: mileage 0 to 500,000 km, engine 600 to 6,000 cc.");
+      setPrice((await res.json()).predicted_price_pkr);
+    } catch {
+      setError("Cannot reach the API.");
+    }
+  };
+
+  const select = (key, label, list = []) => (
+    <label>
+      {label}
+      <select value={car[key]} onChange={(e) => set(key, e.target.value)}>
+        <option value="">Select</option>
+        {list.map((o) => <option key={o}>{o}</option>)}
+      </select>
+    </label>
+  );
+  const number = (key, label) => (
+    <label>
+      {label}
+      <input type="number" value={car[key]} onChange={(e) => set(key, e.target.value)} />
+    </label>
+  );
+
+  const diff = price && asking ? ((Number(asking) - price) / price) * 100 : null;
+
+  return (
+    <main className="page">
+      <section className="card">
+        <h2>Estimate a car's asking price</h2>
+        <div className="filters">
+          {select("brand", "Brand *", options.brand)}
+          {select("model", "Model *", car.brand ? choices.models : [])}
+          {select("variant", "Variant", car.model ? choices.variants : [])}
+          {select("year", "Year *", options.year)}
+          {select("city", "City *", options.city)}
+          {select("fuel_type", "Fuel *", options.fuel_type)}
+          {select("transmission", "Transmission *", options.transmission)}
+          {number("mileage_km", "Mileage (km)")}
+          {number("engine_cc", "Engine (cc)")}
+          <label>
+            Ad's asking price (PKR, optional)
+            <input type="number" value={asking} onChange={(e) => setAsking(e.target.value)} />
+          </label>
+          <button onClick={submit}>Estimate price</button>
+        </div>
+        {error && <p className="error">{error}</p>}
+        {price && <p className="price">Estimated: {lakh(price)}</p>}
+        {diff !== null && (
+          <p>
+            <strong>Is this ad overpriced? </strong>
+            The asking price is {Math.abs(diff).toFixed(0)}% {diff >= 0 ? "above" : "below"} the estimate
+            {Math.abs(diff) <= 10 ? " (close to it)." : "."}
+          </p>
+        )}
+        <p className="note">
+          This is a model estimate of an asking price, not a final sale price. It cannot see the car's
+          condition, accidents or paint. Rare and very expensive cars can have large errors.
+        </p>
+      </section>
+    </main>
+  );
+}

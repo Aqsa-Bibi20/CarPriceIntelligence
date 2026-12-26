@@ -41,7 +41,7 @@ function PriceBars({ rows, name, color }) {
     <ResponsiveContainer width="100%" height={320}>
       <BarChart data={rows} layout="vertical" margin={{ left: 20 }}>
         <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-        <XAxis type="number" tickFormatter={(v) => v / 100000} />
+        <XAxis type="number" tickFormatter={(v) => Math.round(v / 100000)} />
         <YAxis type="category" dataKey={name} width={90} />
         <Tooltip formatter={(v) => [lakh(v), "Median price"]} />
         <Bar dataKey="median" fill={color} radius={[0, 6, 6, 0]} />

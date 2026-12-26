@@ -95,3 +95,11 @@ def cars(search: str = "",
     cols = ["title", "brand", "model", "year", "price_pkr", "mileage_km", "city"]
     rows = json.loads(d[cols].iloc[start:start + 20].to_json(orient="records"))
     return {"total": len(d), "rows": rows}
+@app.get("/choices")
+def choices(brand: str, model: str = "", year: int = 0):
+    d = df[df["brand"] == brand]
+    v = d[d["model"] == model]
+    if year:
+        v = v[v["year"] == year]
+    return {"models": sorted(d["model"].unique().tolist()),
+            "variants": sorted(v["variant"].dropna().unique().tolist())}
