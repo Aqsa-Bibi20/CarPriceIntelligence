@@ -23,6 +23,12 @@ input { padding: 9px; border-radius: 10px; border: 1px solid #cbd5e1; }
 .pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 12px; }
 button:disabled { opacity: 0.4; }
 .price { font-size: 2rem; font-weight: 700; color: #0f766e; }
+@media (max-width: 600px) {
+  nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  nav button { flex: 0 0 auto; }
+  .card:has(img) { overflow-x: auto; }
+  .card img { min-width: 640px; }
+}
 `;
 
 function Shell() {
