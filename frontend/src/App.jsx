@@ -82,10 +82,11 @@ export default function App() {
 
   return (
     <>
-      <header>
-        <h1>🚗 GaariGuru</h1>
-        <p>Used car market intelligence for Pakistan</p>
-      </header>
+     <header className="hero-banner">
+  <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
+  <h1>GaariGuru</h1>
+  <p>Asking price intelligence, model trends &amp; fair valuation insights across 193 cities.</p>
+    </header>
 
       <main>
         <div className="filters">

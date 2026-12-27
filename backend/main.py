@@ -3,6 +3,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 app = FastAPI(title="GaariGuru API")
 model = joblib.load("backend/model.joblib")
@@ -140,20 +141,25 @@ from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv(".env")
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite",
-                             google_api_key=os.getenv("GEMINI_API_KEY"))
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    google_api_key=os.getenv("GEMINI_API_KEY"),
+)
+
 
 @app.post("/chat")
 def chat(q: Question):
     found = ask(q)
     if not found["found"]:
         return {"found": False, "answer": "I don't have information about this.", "sources": []}
-    prompt = ("Answer only from the evidence. If it is not enough, say so. "
-              "Reply in the language of the question.\n"
-              f"Evidence: {json.dumps(found['results'])}\n"
-              f"Question: {q.question}")
+    prompt = (
+        "Answer only from the evidence. If it is not enough, say so. "
+        "Reply in the language of the question.\n"
+        f"Evidence: {json.dumps(found['results'])}\n"
+        f"Question: {q.question}"
+    )
     try:
-        answer = llm.invoke(prompt).text
+        answer = llm.invoke(prompt).content
     except Exception as e:
         print(e)
         answer = "The AI service is not available right now. See the sources below."
