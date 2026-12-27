@@ -105,3 +105,56 @@ def choices(brand: str, model: str = "", year: int = 0):
             "variants": sorted(v["variant"].dropna().unique().tolist())}
 from fastapi.staticfiles import StaticFiles
 app.mount("/eda", StaticFiles(directory="docs/eda"), name="eda")
+import faiss
+import numpy as np
+from fastembed import TextEmbedding
+
+rag_index = faiss.read_index("rag/index.faiss")
+with open("rag/chunks.json", encoding="utf-8") as f:
+    chunks = json.load(f)
+embedder = TextEmbedding("BAAI/bge-small-en-v1.5", cache_dir="rag/model_cache")
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+
+
+@app.post("/ask")
+def ask(q: Question):
+    v = np.array(list(embedder.query_embed(q.question)), dtype="float32")
+    faiss.normalize_L2(v)
+    scores, ids = rag_index.search(v, 3)
+    best = float(scores[0][0])
+    if best < 0.60:
+        return {"found": False, "results": []}
+    results = []
+    for s, i in zip(scores[0], ids[0]):
+        if s >= 0.60 and s >= best - 0.08:
+            c = chunks[i]
+            text = " ".join(line for line in c["text"].splitlines()
+                            if line and not line.startswith(("#", "Source")))
+            results.append({"title": c["question"], "text": text,
+                            "source": c["source"], "score": round(float(s), 2)})
+    return {"found": True, "results": results}
+from dotenv import load_dotenv
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+load_dotenv(".env")
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite",
+                             google_api_key=os.getenv("GEMINI_API_KEY"))
+
+@app.post("/chat")
+def chat(q: Question):
+    found = ask(q)
+    if not found["found"]:
+        return {"found": False, "answer": "I don't have information about this.", "sources": []}
+    prompt = ("Answer only from the evidence. If it is not enough, say so. "
+              "Reply in the language of the question.\n"
+              f"Evidence: {json.dumps(found['results'])}\n"
+              f"Question: {q.question}")
+    try:
+        answer = llm.invoke(prompt).text
+    except Exception as e:
+        print(e)
+        answer = "The AI service is not available right now. See the sources below."
+    return {"found": True, "answer": answer, "sources": found["results"]}

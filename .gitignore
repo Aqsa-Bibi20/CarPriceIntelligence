@@ -227,3 +227,5 @@ data/raw/*
 
 data/processed/*
 !data/processed/.gitkeep
+
+rag/model_cache/
