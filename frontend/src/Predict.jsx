@@ -5,7 +5,13 @@ const lakh = (v) => `${(v / 100000).toFixed(1)} lakh`;
 
 export default function Predict() {
   const [options, setOptions] = useState({});
-  const [choices, setChoices] = useState({ models: [], variants: [] });
+  const [choices, setChoices] = useState({
+    models: [],
+    years: [],
+    variants: [],
+    fuels: [],
+    transmissions: [],
+  });
   const [car, setCar] = useState({
     brand: "", model: "", variant: "", city: "", fuel_type: "", transmission: "",
     year: "", mileage_km: "", engine_cc: "",
@@ -19,11 +25,15 @@ export default function Predict() {
       .catch(() => setError("Cannot reach the API."));
   }, []);
 
-  // models depend on the brand, variants depend on the model
+  // models, years, variants, fuels, and transmissions depend on selections
   useEffect(() => {
     if (!car.brand) return;
     let current = true;
-  const q = new URLSearchParams({ brand: car.brand, model: car.model, year: car.year || 0 });
+    const q = new URLSearchParams({
+      brand: car.brand,
+      model: car.model,
+      year: car.year || 0,
+    });
     fetch(`${API}/choices?${q}`).then((r) => r.json())
       .then((d) => current && setChoices(d))
       .catch(() => current && setError("Cannot load models."));
@@ -70,7 +80,7 @@ export default function Predict() {
       {label}
       <select value={car[key]} onChange={(e) => set(key, e.target.value)}>
         <option value="">Select</option>
-        {list.map((o) => <option key={o}>{o}</option>)}
+        {(list || []).map((o) => <option key={o}>{o}</option>)}
       </select>
     </label>
   );
@@ -117,7 +127,7 @@ export default function Predict() {
           condition, accidents or paint. Rare and very expensive cars can have large errors.
         </p>
       </section>
-            <section className="card" style={{ marginTop: 16 }}>
+      <section className="card" style={{ marginTop: 16 }}>
         <h2>How accurate is this estimate?</h2>
         <p>
           The Random Forest model was tested on 2,118 ads it had not seen. On average,
