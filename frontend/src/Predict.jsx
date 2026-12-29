@@ -33,6 +33,7 @@ export default function Predict() {
   const set = (key, value) => {
     const next = { ...car, [key]: value };
     if (key === "brand") { next.model = ""; next.variant = ""; }
+    if (key === "brand" || key === "model") next.fuel_type = "";
     if (key === "model" || key === "year") next.variant = "";
     setCar(next);
     setPrice(null);
@@ -91,7 +92,7 @@ export default function Predict() {
           {select("variant", "Variant", car.model ? choices.variants : [])}
           {select("year", "Year *", options.year)}
           {select("city", "City *", options.city)}
-          {select("fuel_type", "Fuel *", options.fuel_type)}
+          {select("fuel_type", "Fuel *", choices.fuels)}
           {select("transmission", "Transmission *", options.transmission)}
           {number("mileage_km", "Mileage (km)")}
           {number("engine_cc", "Engine (cc)")}
