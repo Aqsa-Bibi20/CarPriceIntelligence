@@ -189,7 +189,7 @@ button:disabled { opacity: 0.4; }
 }
 
 .hero-banner p {
-  margin: 0 auto; /* اس سے یہ لائن بالکل درمیان میں آ جائے گی */
+  margin: 0 auto; 
   font-size: 0.98rem;
   color: #cbd5e1;
   max-width: 640px;
