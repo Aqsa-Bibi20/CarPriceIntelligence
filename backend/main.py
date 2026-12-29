@@ -159,7 +159,7 @@ def chat(q: Question):
         f"Question: {q.question}"
     )
     try:
-        answer = llm.invoke(prompt).content
+        answer = llm.invoke(prompt).text
     except Exception as e:
         print(e)
         answer = "The AI service is not available right now. See the sources below."
