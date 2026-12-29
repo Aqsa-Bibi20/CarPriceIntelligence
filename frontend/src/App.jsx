@@ -52,6 +52,12 @@ function PriceBars({ rows, name, color }) {
 
 export default function App() {
   const [options, setOptions] = useState({});
+  const [choices, setChoices] = useState({
+    models: [],
+    years: [],
+    fuels: [],
+    transmissions: [],
+  });
   const [filters, setFilters] = useState({});
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -59,6 +65,20 @@ export default function App() {
   useEffect(() => {
     get("/options").then(setOptions).catch(() => setError("Cannot reach the API."));
   }, []);
+
+  useEffect(() => {
+    if (!filters.brand) return;
+    let current = true;
+    const q = new URLSearchParams({
+      brand: filters.brand,
+      model: filters.model || "",
+      year: filters.year || 0,
+    });
+    get("/choices?" + q.toString())
+      .then((d) => current && setChoices(d))
+      .catch(() => {});
+    return () => { current = false; };
+  }, [filters.brand, filters.model, filters.year]);
 
   useEffect(() => {
     let current = true; // ignore old replies if filters change quickly
@@ -77,16 +97,44 @@ export default function App() {
     return () => { current = false; };
   }, [filters]);
 
+  const onFilterChange = (key, value) => {
+    const next = { ...filters, [key]: value };
+    if (key === "brand") {
+      next.model = "";
+      next.year = "";
+      next.fuel_type = "";
+      next.transmission = "";
+    } else if (key === "model") {
+      next.year = "";
+      next.fuel_type = "";
+      next.transmission = "";
+    } else if (key === "year") {
+      next.fuel_type = "";
+      next.transmission = "";
+    }
+    setFilters(next);
+  };
+
+  const getDropdownList = (key) => {
+    if (key === "brand") return options.brand || [];
+    if (key === "city") return options.city || [];
+    if (key === "model") return filters.brand ? (choices.models || []) : (options.model || []);
+    if (key === "year") return filters.model ? (choices.years || []) : (options.year || []);
+    if (key === "fuel_type") return filters.model ? (choices.fuels || []) : (options.fuel_type || []);
+    if (key === "transmission") return filters.model ? (choices.transmissions || []) : (options.transmission || []);
+    return [];
+  };
+
   const s = data?.summary;
   const newest = data?.year.at(-1);
 
   return (
     <>
-     <header className="hero-banner">
-  <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
-  <h1>GaariGuru</h1>
-  <p>Asking price intelligence, model trends &amp; fair valuation insights across 193 cities.</p>
-    </header>
+      <header className="hero-banner">
+        <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
+        <h1>GaariGuru</h1>
+        <p>Asking price intelligence, model trends &amp; fair valuation insights across 193 cities.</p>
+      </header>
 
       <main>
         <div className="filters">
@@ -95,10 +143,10 @@ export default function App() {
               {label}
               <select
                 value={filters[key] || ""}
-                onChange={(e) => setFilters({ ...filters, [key]: e.target.value })}
+                onChange={(e) => onFilterChange(key, e.target.value)}
               >
                 <option value="">All</option>
-                {(options[key] || []).map((o) => <option key={o}>{o}</option>)}
+                {getDropdownList(key).map((o) => <option key={o}>{o}</option>)}
               </select>
             </label>
           ))}
@@ -124,7 +172,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-                        <div className="card" style={{ marginBottom: 18 }}>
+            <div className="card" style={{ marginBottom: 18 }}>
               <h2>Know a fair price before you buy or sell</h2>
               <p>
                 GaariGuru studies used car ads from PakWheels, shows market patterns
