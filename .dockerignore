@@ -1,0 +1,7 @@
+.git
+.venv
+.env
+data
+frontend
+rag/model_cache
+**/__pycache__
