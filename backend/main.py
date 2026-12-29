@@ -99,12 +99,13 @@ def cars(search: str = "",
 @app.get("/choices")
 def choices(brand: str, model: str = "", year: int = 0):
     d = df[df["brand"] == brand]
-    v = d[d["model"] == model]
-    if year:
-        v = v[v["year"] == year]
+    m = d[d["model"] == model]
+    v = m[m["year"] == year] if year else m
     return {"models": sorted(d["model"].unique().tolist()),
+            "years": sorted(m["year"].unique().tolist(), reverse=True),
+            "variants": sorted(v["variant"].dropna().unique().tolist()),
             "fuels": sorted(v["fuel_type"].unique().tolist()),
-            "variants": sorted(v["variant"].dropna().unique().tolist())}
+            "transmissions": sorted(v["transmission"].unique().tolist())}
 from fastapi.staticfiles import StaticFiles
 app.mount("/eda", StaticFiles(directory="docs/eda"), name="eda")
 import faiss

@@ -33,7 +33,8 @@ export default function Predict() {
   const set = (key, value) => {
     const next = { ...car, [key]: value };
     if (key === "brand") { next.model = ""; next.variant = ""; }
-    if (key === "brand" || key === "model") next.fuel_type = "";
+    if (key === "brand" || key === "model") next.year = "";
+    if (["brand", "model", "year"].includes(key)) { next.fuel_type = ""; next.transmission = ""; }
     if (key === "model" || key === "year") next.variant = "";
     setCar(next);
     setPrice(null);
@@ -89,11 +90,11 @@ export default function Predict() {
         <div className="filters">
           {select("brand", "Brand *", options.brand)}
           {select("model", "Model *", car.brand ? choices.models : [])}
+          {select("year", "Year *", car.model ? choices.years : [])}
           {select("variant", "Variant", car.model ? choices.variants : [])}
-          {select("year", "Year *", options.year)}
           {select("city", "City *", options.city)}
           {select("fuel_type", "Fuel *", choices.fuels)}
-          {select("transmission", "Transmission *", options.transmission)}
+          {select("transmission", "Transmission *", choices.transmissions)}
           {number("mileage_km", "Mileage (km)")}
           {number("engine_cc", "Engine (cc)")}
           <label>
