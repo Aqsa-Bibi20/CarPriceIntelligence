@@ -103,17 +103,14 @@ def choices(brand: str, model: str = "", year: int = 0):
     if model:
         sub = sub[sub["model"] == model]
     years = sorted(sub["year"].dropna().astype(int).unique().tolist(), reverse=True)
-    variants = sorted(sub["variant"].dropna().unique().tolist())
     if year:
         sub = sub[sub["year"] == year]
-    fuels = sorted(sub["fuel_type"].dropna().unique().tolist())
-    transmissions = sorted(sub["transmission"].dropna().unique().tolist())
     return {
         "models": models,
         "years": years,
-        "variants": variants,
-        "fuels": fuels,
-        "transmissions": transmissions,
+        "variants": sorted(sub["variant"].dropna().unique().tolist()),
+        "fuels": sorted(sub["fuel_type"].dropna().unique().tolist()),
+        "transmissions": sorted(sub["transmission"].dropna().unique().tolist()),
     }
 from fastapi.staticfiles import StaticFiles
 app.mount("/eda", StaticFiles(directory="docs/eda"), name="eda")
