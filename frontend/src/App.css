@@ -182,7 +182,7 @@
     border-right-color: var(--border);
   }
 }
-/* GaariGuru Top Navigation Tabs - Neon Pop & Glow */
+/* AutoWorth Top Navigation Tabs - Neon Pop & Glow */
 .gaari-tab {
   color: #e2e8f0;
   font-weight: 500;
@@ -212,7 +212,6 @@
     inset 0 0 8px rgba(34, 211, 238, 0.35);
 }
 
-/* جو ٹیب سلیکٹ ہو (Active Tab) */
 .gaari-tab.active,
 .gaari-tab[aria-selected="true"] {
   font-weight: 700;

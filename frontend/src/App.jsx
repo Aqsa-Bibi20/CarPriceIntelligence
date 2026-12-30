@@ -132,7 +132,7 @@ export default function App() {
     <>
       <header className="hero-banner">
         <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
-        <h1>GaariGuru</h1>
+        <h1>AutoWorth Predictor</h1>
         <p>Asking price intelligence, model trends &amp; fair valuation insights across 193 cities.</p>
       </header>
 
@@ -175,7 +175,7 @@ export default function App() {
             <div className="card" style={{ marginBottom: 18 }}>
               <h2>Know a fair price before you buy or sell</h2>
               <p>
-                GaariGuru studies used car ads from PakWheels, shows market patterns
+                AutoWorth studies used car ads from PakWheels, shows market patterns
                 and estimates an asking price.
               </p>
               <h2>Key findings from all ads</h2>
@@ -198,6 +198,7 @@ export default function App() {
             <Card
               title="Median price by model year (1995 onwards)"
               note={newest ? `Model year ${newest.year}: median ${lakh(newest.median)}. Newer cars usually cost more.` : "No ads match these filters."}
+              
             >
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={data.year}>

@@ -32,6 +32,7 @@ export default function OverviewExtras() {
         <p>{summary}</p>
         <p className="note">Written by AI from the dataset numbers. It does not change with filters.</p>
       </section>
+      
 
       {CHARTS.map(([file, title, text]) => (
         <section className="card" style={{ marginBottom: 18 }} key={file}>

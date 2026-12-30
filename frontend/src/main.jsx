@@ -241,7 +241,7 @@ function Shell() {
       {chatOpen && (
         <div className="chat-popup">
           <div className="chat-popup-head">
-            <span>GaariGuru AI</span>
+            <span>AutoWorth AI</span>
             <button onClick={() => setChatOpen(false)} aria-label="Close">✕</button>
           </div>
           <Assistant />
