@@ -165,7 +165,7 @@ export default function App() {
     <>
       <header className="hero-banner">
         <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
-        <h1>Car Price Intelligence Predictor</h1>
+        <h1>Car Price Intelligence</h1>
         <p>
           Asking price intelligence, model trends &amp; fair valuation insights
           across 193 cities.
