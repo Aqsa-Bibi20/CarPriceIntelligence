@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, LineChart, Line,
   XAxis, YAxis, Tooltip, CartesianGrid,
 } from "recharts";
-
+import OverviewExtras from "./OverviewExtras.jsx";
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const FILTERS = [
@@ -197,7 +197,7 @@ export default function App() {
 
             <Card
               title="Median price by model year (1995 onwards)"
-              note={newest ? `Model year ${newest.year}: median ${lakh(newest.median)}.` : "No ads match these filters."}
+              note={newest ? `Model year ${newest.year}: median ${lakh(newest.median)}. Newer cars usually cost more.` : "No ads match these filters."}
             >
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={data.year}>
@@ -209,7 +209,7 @@ export default function App() {
                 </LineChart>
               </ResponsiveContainer>
             </Card>
-
+            <OverviewExtras />   
             <p className="note">
               Chart values are in lakh PKR. These are asking prices from PakWheels ads
               collected on 28 September 2026, not final sale prices.

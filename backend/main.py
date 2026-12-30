@@ -172,3 +172,25 @@ def chat(q: Question):
         print(e)
         answer = "The AI service is not available right now. See the sources below."
     return {"found": True, "answer": answer, "sources": found["results"]}
+summary_cache = {}
+
+
+@app.get("/ai-summary")
+def ai_summary():
+    if "text" not in summary_cache:
+        facts = {
+            "total_ads": len(df),
+            "median_price_pkr": int(df["price_pkr"].median()),
+            "average_price_pkr": int(df["price_pkr"].mean()),
+            "top_brands_by_ads": df["brand"].value_counts().head(3).to_dict(),
+            "median_price_by_gear_pkr": df.groupby("transmission")["price_pkr"].median().to_dict(),
+        }
+        try:
+            summary_cache["text"] = llm.invoke(
+                "Write 3 short sentences in very simple English for a used car buyer. "
+                "Use only these facts, write prices in lakh (1 lakh = 100000), no markdown. "
+                f"Facts: {facts}").text
+        except Exception as e:
+            print(e)
+            return {"summary": "AI summary is not available right now."}
+    return {"summary": summary_cache["text"]}

@@ -5,7 +5,7 @@ import App from "./App.jsx";
 import Explore from "./Explore.jsx";
 import Predict from "./Predict.jsx";
 import Compare from "./Compare.jsx";
-import { Insights, About } from "./Info.jsx";
+import { About } from "./Info.jsx";
 import Assistant from "./Assistant.jsx";
 
 const PAGES = {
@@ -13,7 +13,6 @@ const PAGES = {
   "Explore Data": Explore,
   Predictions: Predict,
   Compare,
-  "EDA and Insights": Insights,
   About,
 };
 
