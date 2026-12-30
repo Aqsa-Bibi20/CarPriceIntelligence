@@ -1,15 +1,15 @@
-# AutoWorth – Used Car Market Intelligence for Pakistan
+# Car Price Intelligence – Used Car Market Intelligence for Pakistan
 
 **Know what a used car is worth before you buy or sell it.**
 
-**Live website:** https://AutoWorth-web.onrender.com · **API docs:** https://AutoWorth.onrender.com/docs
+**Live website:** https://Car Price Intelligence-web.onrender.com · **API docs:** https://Car Price Intelligence.onrender.com/docs
 
 > The project runs on a free server that sleeps when unused, so the first load can take a minute or two.
 
 ## About the project
 Used car prices in Pakistan vary widely with the brand, model, year, engine, mileage and city. A buyer may not know whether an ad is expensive, and a seller may not know what to ask.
 
-AutoWorth (formerly AutoWorth) studies 10,589 used car ads and turns them into something a normal person can use. You can explore the market, compare two cars, estimate an asking price and ask car-buying questions. It is an end-to-end Data Science project: data cleaning, analysis, machine learning, retrieval-augmented generation (RAG) and a deployed web application.
+Car Price Intelligence (formerly Car Price Intelligence) studies 10,589 used car ads and turns them into something a normal person can use. You can explore the market, compare two cars, estimate an asking price and ask car-buying questions. It is an end-to-end Data Science project: data cleaning, analysis, machine learning, retrieval-augmented generation (RAG) and a deployed web application.
 
 ## What you can do
 | Page | What it offers |

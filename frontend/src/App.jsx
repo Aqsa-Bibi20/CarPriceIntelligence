@@ -1,14 +1,25 @@
 import { useEffect, useState } from "react";
 import {
-  ResponsiveContainer, BarChart, Bar, LineChart, Line,
-  XAxis, YAxis, Tooltip, CartesianGrid,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
 } from "recharts";
 import OverviewExtras from "./OverviewExtras.jsx";
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const FILTERS = [
-  ["brand", "Brand"], ["model", "Model"], ["year", "Year"],
-  ["city", "City"], ["fuel_type", "Fuel"], ["transmission", "Transmission"],
+  ["brand", "Brand"],
+  ["model", "Model"],
+  ["year", "Year"],
+  ["city", "City"],
+  ["fuel_type", "Fuel"],
+  ["transmission", "Transmission"],
 ];
 
 const lakh = (v) => (v == null ? "–" : `${(v / 100000).toFixed(1)} lakh`);
@@ -63,7 +74,9 @@ export default function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    get("/options").then(setOptions).catch(() => setError("Cannot reach the API."));
+    get("/options")
+      .then(setOptions)
+      .catch(() => setError("Cannot reach the API."));
   }, []);
 
   useEffect(() => {
@@ -77,7 +90,9 @@ export default function App() {
     get("/choices?" + q.toString())
       .then((d) => current && setChoices(d))
       .catch(() => {});
-    return () => { current = false; };
+    return () => {
+      current = false;
+    };
   }, [filters.brand, filters.model, filters.year]);
 
   useEffect(() => {
@@ -85,16 +100,28 @@ export default function App() {
     const chosen = Object.entries(filters).filter(([, v]) => v);
     const q = "?" + new URLSearchParams(chosen).toString();
     Promise.all([
-      get("/summary" + q), get("/charts/brand" + q),
-      get("/charts/year" + q), get("/charts/city" + q),
+      get("/summary" + q),
+      get("/charts/brand" + q),
+      get("/charts/year" + q),
+      get("/charts/city" + q),
     ])
       .then(([summary, brand, year, city]) => {
         if (!current) return;
-        setData({ summary, brand, year: year.filter((r) => r.year >= 1995), city });
+        setData({
+          summary,
+          brand,
+          year: year.filter((r) => r.year >= 1995),
+          city,
+        });
         setError("");
       })
-      .catch(() => current && setError("Cannot reach the API. Is the backend running?"));
-    return () => { current = false; };
+      .catch(
+        () =>
+          current && setError("Cannot reach the API. Is the backend running?"),
+      );
+    return () => {
+      current = false;
+    };
   }, [filters]);
 
   const onFilterChange = (key, value) => {
@@ -118,10 +145,16 @@ export default function App() {
   const getDropdownList = (key) => {
     if (key === "brand") return options.brand || [];
     if (key === "city") return options.city || [];
-    if (key === "model") return filters.brand ? (choices.models || []) : (options.model || []);
-    if (key === "year") return filters.model ? (choices.years || []) : (options.year || []);
-    if (key === "fuel_type") return filters.model ? (choices.fuels || []) : (options.fuel_type || []);
-    if (key === "transmission") return filters.model ? (choices.transmissions || []) : (options.transmission || []);
+    if (key === "model")
+      return filters.brand ? choices.models || [] : options.model || [];
+    if (key === "year")
+      return filters.model ? choices.years || [] : options.year || [];
+    if (key === "fuel_type")
+      return filters.model ? choices.fuels || [] : options.fuel_type || [];
+    if (key === "transmission")
+      return filters.model
+        ? choices.transmissions || []
+        : options.transmission || [];
     return [];
   };
 
@@ -132,8 +165,11 @@ export default function App() {
     <>
       <header className="hero-banner">
         <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
-        <h1>AutoWorth Predictor</h1>
-        <p>Asking price intelligence, model trends &amp; fair valuation insights across 193 cities.</p>
+        <h1>Car Price Intelligence Predictor</h1>
+        <p>
+          Asking price intelligence, model trends &amp; fair valuation insights
+          across 193 cities.
+        </p>
       </header>
 
       <main>
@@ -146,7 +182,9 @@ export default function App() {
                 onChange={(e) => onFilterChange(key, e.target.value)}
               >
                 <option value="">All</option>
-                {getDropdownList(key).map((o) => <option key={o}>{o}</option>)}
+                {getDropdownList(key).map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
               </select>
             </label>
           ))}
@@ -175,30 +213,46 @@ export default function App() {
             <div className="card" style={{ marginBottom: 18 }}>
               <h2>Know a fair price before you buy or sell</h2>
               <p>
-                AutoWorth studies used car ads from PakWheels, shows market patterns
-                and estimates an asking price.
+                Car Price Intelligence studies used car ads from PakWheels,
+                shows market patterns and estimates an asking price.
               </p>
               <h2>Key findings from all ads</h2>
               <ul>
                 <li>Toyota, Suzuki and Honda have the most ads.</li>
-                <li>Bigger engines tend to go with higher prices (correlation 0.63).</li>
-                <li>Automatic cars have a higher median price than manual cars.</li>
-                <li>A few very expensive cars pull the average above the median.</li>
+                <li>
+                  Bigger engines tend to go with higher prices (correlation
+                  0.63).
+                </li>
+                <li>
+                  Automatic cars have a higher median price than manual cars.
+                </li>
+                <li>
+                  A few very expensive cars pull the average above the median.
+                </li>
               </ul>
             </div>
             <div className="grid">
-              <Card title="Price by brand (most listed)" note={finding(data.brand, "brand")}>
+              <Card
+                title="Price by brand (most listed)"
+                note={finding(data.brand, "brand")}
+              >
                 <PriceBars rows={data.brand} name="brand" color="#0d9488" />
               </Card>
-              <Card title="Price by city (most listed)" note={finding(data.city, "city")}>
+              <Card
+                title="Price by city (most listed)"
+                note={finding(data.city, "city")}
+              >
                 <PriceBars rows={data.city} name="city" color="#f59e0b" />
               </Card>
             </div>
 
             <Card
               title="Median price by model year (1995 onwards)"
-              note={newest ? `Model year ${newest.year}: median ${lakh(newest.median)}. Newer cars usually cost more.` : "No ads match these filters."}
-              
+              note={
+                newest
+                  ? `Model year ${newest.year}: median ${lakh(newest.median)}. Newer cars usually cost more.`
+                  : "No ads match these filters."
+              }
             >
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={data.year}>
@@ -210,10 +264,11 @@ export default function App() {
                 </LineChart>
               </ResponsiveContainer>
             </Card>
-            <OverviewExtras />   
+            <OverviewExtras />
             <p className="note">
-              Chart values are in lakh PKR. These are asking prices from PakWheels ads
-              collected on 28 September 2026, not final sale prices.
+              Chart values are in lakh PKR. These are asking prices from
+              PakWheels ads collected on 28 September 2026, not final sale
+              prices.
             </p>
           </>
         )}

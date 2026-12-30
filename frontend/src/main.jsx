@@ -198,7 +198,15 @@ button:disabled { opacity: 0.4; }
 function AiIcon({ open }) {
   if (open) {
     return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f472b6" strokeWidth="2.5" strokeLinecap="round">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#f472b6"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      >
         <path d="M6 6l12 12M18 6L6 18" />
       </svg>
     );
@@ -232,7 +240,11 @@ function Shell() {
       <style>{css}</style>
       <nav>
         {Object.keys(PAGES).map((p) => (
-          <button key={p} className={p === page ? "on" : ""} onClick={() => setPage(p)}>
+          <button
+            key={p}
+            className={p === page ? "on" : ""}
+            onClick={() => setPage(p)}
+          >
             {p}
           </button>
         ))}
@@ -241,8 +253,10 @@ function Shell() {
       {chatOpen && (
         <div className="chat-popup">
           <div className="chat-popup-head">
-            <span>AutoWorth AI</span>
-            <button onClick={() => setChatOpen(false)} aria-label="Close">✕</button>
+            <span>Car Price Intelligence AI</span>
+            <button onClick={() => setChatOpen(false)} aria-label="Close">
+              ✕
+            </button>
           </div>
           <Assistant />
         </div>
@@ -264,5 +278,5 @@ function Shell() {
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Shell />
-  </StrictMode>
+  </StrictMode>,
 );
