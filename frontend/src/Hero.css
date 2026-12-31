@@ -1,0 +1,61 @@
+.hero-banner.hero-road { padding: 24px 16px 52px; margin-top: 0; }
+.hero-banner.hero-compact { padding: 16px 16px 42px; margin-bottom: 12px; }
+.hero-banner.hero-compact h1 { font-size: 1.55rem; }
+.hero-banner.hero-compact .road { height: 56px; margin-top: 6px; }
+.road { position: relative; height: 72px; margin-top: 10px; border-bottom: 3px dashed rgba(226, 232, 240, 0.45); overflow: hidden; }
+.road .car {
+  position: absolute; bottom: -2px; left: 0; background: none; padding: 0; line-height: 0;
+  animation: drive 12s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.7));
+  border: none;
+  cursor: pointer;
+}
+.road .car:hover, .road .car:focus-visible { animation-play-state: paused; filter: drop-shadow(0 0 16px #a855f7); }
+.car .wheel { animation: spin 1s linear infinite; }
+.car.honk svg { animation: hop 0.3s ease 3; }
+
+/* Animated neon speed lines */
+.speed-lines {
+  position: absolute;
+  right: 100%;
+  top: 14px;
+  width: 46px;
+  height: 30px;
+  pointer-events: none;
+}
+.speed-lines span {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #22d3ee);
+  box-shadow: 0 0 6px rgba(34, 211, 238, 0.8);
+  animation: speedStreak 0.9s linear infinite;
+}
+.speed-lines .s1 { top: 2px; width: 30px; animation-delay: 0s; }
+.speed-lines .s2 { top: 13px; width: 42px; animation-delay: 0.25s; }
+.speed-lines .s3 { top: 24px; width: 22px; animation-delay: 0.5s; }
+.car.honk .speed-lines span {
+  animation-duration: 0.35s;
+  background: linear-gradient(90deg, transparent, #a855f7);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.9);
+}
+
+.beep {
+  position: absolute; top: -20px; left: 30px; line-height: 1.4; white-space: nowrap;
+  background: white; color: #0f172a; border-radius: 999px; padding: 2px 12px; font-size: 0.8rem; font-weight: 700;
+}
+
+@keyframes drive { from { left: 0; } to { left: calc(100% - 130px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hop { 50% { transform: translateY(-7px); } }
+@keyframes speedStreak {
+  0% { transform: translateX(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateX(-22px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road .car { animation: none; left: calc(50% - 65px); }
+  .car .wheel, .car.honk svg, .speed-lines span { animation: none; opacity: 0; }
+}

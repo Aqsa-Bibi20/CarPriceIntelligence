@@ -1,106 +1,116 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import "./Assistant.css";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
-const EXAMPLES = [
-  "What should I check before buying a used car?",
-  "Should I pay advance money?",
-  "How do I transfer a car's ownership?",
+const QUESTIONS = [
+  ["🔍", "What should I check before buying a used car?"],
+  ["💰", "Should I pay advance money?"],
+  ["📝", "How do I transfer a car's ownership?"],
+  ["📄", "Which documents should I check?"],
+  ["🧾", "What is token tax?"],
 ];
 
-export default function Assistant() {
-  const [question, setQuestion] = useState("");
-  const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+// keeps the chat when the box is closed and opened again
+let savedChat = [];
 
-  const ask = async (text) => {
-    if (text.trim().length < 3)
-      return setError("Please type a longer question.");
-    setQuestion(text);
-    setError("");
-    setResult(null);
+export default function Assistant() {
+  const [chat, setChat] = useState(savedChat);
+  const [text, setText] = useState("");
+  const [loading, setLoading] = useState(false);
+  const end = useRef(null);
+
+  useEffect(() => {
+    savedChat = chat;
+    if (chat.length) end.current?.scrollIntoView({ block: "nearest" });
+  }, [chat, loading]);
+
+  const ask = async (question) => {
+    const q = question.trim();
+    if (q.length < 3 || loading) return;
+    setText("");
     setLoading(true);
+    const before = [...savedChat, { from: "you", text: q }];
+    savedChat = before;
+    setChat(before);
+    let reply;
     try {
       const res = await fetch(`${API}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: text }),
+        body: JSON.stringify({ question: q }),
       });
       if (!res.ok) throw new Error();
-      setResult(await res.json());
+      const data = await res.json();
+      reply = { from: "ai", text: data.answer.replaceAll("**", ""), sources: data.sources };
     } catch {
-      setError("Could not get an answer. Check that the backend is running.");
+      reply = { from: "ai", text: "I could not get an answer. Please try again in a minute.", sources: [] };
     }
+    savedChat = [...before, reply];
+    setChat(savedChat);
     setLoading(false);
   };
 
   return (
-    <main className="page">
-      <section className="card" style={{ marginBottom: 16 }}>
-        <h2>Ask the GaariGuru assistant</h2>
-        <p className="note">
-          Ask about checking a used car, ownership transfer, token tax or our
-          data.
-        </p>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input
-            style={{ flex: "1 1 240px" }}
-            placeholder="Type your question"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && !loading && ask(question)}
-          />
-          <button disabled={loading} onClick={() => ask(question)}>
-            {loading ? "Thinking…" : "Ask"}
-          </button>
-        </div>
-        <div
-          style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}
-        >
-          {EXAMPLES.map((q) => (
-            <button key={q} disabled={loading} onClick={() => ask(q)}>
-              {q}
+    <div className="bot">
+      <div className="bot-body">
+        {chat.length === 0 && (
+          <div className="bot-hello">
+            <div className="bot-orb" aria-hidden="true">🚗</div>
+            <h3>How can I help you?</h3>
+            <p>Ask me about buying, checking or transferring a used car.</p>
+          </div>
+        )}
+
+        {chat.map((m, i) => (
+          <div key={i} className={`bubble ${m.from}`}>
+            <p>{m.text}</p>
+            {m.sources?.length > 0 && (
+              <details>
+                <summary>Show sources ({m.sources.length})</summary>
+                {m.sources.map((s, j) => {
+                  const url = s.source?.match(/https?:\/\/\S+/)?.[0];
+                  return (
+                    <div className="source" key={j}>
+                      <strong>{s.title}</strong>
+                      <p>{s.text}</p>
+                      {url ? <a href={url} target="_blank" rel="noreferrer">{s.source}</a> : <span>{s.source}</span>}
+                    </div>
+                  );
+                })}
+              </details>
+            )}
+          </div>
+        ))}
+
+        {loading && (
+          <div className="bubble ai dots" aria-label="Thinking">
+            <i /><i /><i />
+          </div>
+        )}
+
+        <div className="chips">
+          {QUESTIONS.map(([icon, q]) => (
+            <button key={q} className="chip" disabled={loading} onClick={() => ask(q)}>
+              <span aria-hidden="true">{icon}</span> {q}
             </button>
           ))}
         </div>
-        {error && <p className="error">{error}</p>}
-      </section>
+        <div ref={end} />
+      </div>
 
-      {result && (
-        <section className="card">
-          <h2>Answer</h2>
-          <p style={{ whiteSpace: "pre-wrap" }}>
-            {result.answer.replaceAll("**", "")}
-          </p>
-          {result.sources.length > 0 && <h2>Sources</h2>}
-          {result.sources.map((s, i) => {
-            const url = s.source?.match(/https?:\/\/\S+/)?.[0];
-            return (
-              <div
-                key={i}
-                style={{ borderTop: "1px solid #e2e8f0", paddingTop: 8 }}
-              >
-                <strong>{s.title}</strong>
-                <p>{s.text}</p>
-                <p className="note" style={{ overflowWrap: "anywhere" }}>
-                  {url ? (
-                    <a href={url} target="_blank" rel="noreferrer">
-                      {s.source}
-                    </a>
-                  ) : (
-                    s.source
-                  )}
-                </p>
-              </div>
-            );
-          })}
-          <p className="note">
-            General guidance only. Some sources are unofficial, and tax or
-            transfer rules can change.
-          </p>
-        </section>
-      )}
-    </main>
+      <div className="bot-input">
+        <input
+          aria-label="Your question"
+          placeholder="Type your question…"
+          maxLength={300}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && ask(text)}
+        />
+        <button className="send" disabled={loading} onClick={() => ask(text)} aria-label="Send">➤</button>
+      </div>
+      <p className="bot-note">General guidance only. Some sources are unofficial.</p>
+    </div>
   );
 }

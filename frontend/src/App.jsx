@@ -11,6 +11,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import OverviewExtras from "./OverviewExtras.jsx";
+import { CountUp } from "./Fx.jsx";
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const FILTERS = [
@@ -163,15 +164,6 @@ export default function App() {
 
   return (
     <>
-      <header className="hero-banner">
-        <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
-        <h1>GaariGuru</h1>
-        <p>
-          Asking price intelligence, model trends &amp; fair valuation insights
-          across 193 cities.
-        </p>
-      </header>
-
       <main>
         <div className="filters">
           {FILTERS.map(([key, label]) => (
@@ -191,6 +183,7 @@ export default function App() {
           <button onClick={() => setFilters({})}>Reset</button>
         </div>
 
+
         {error && <p className="error">{error}</p>}
         {!data && !error && <p>Loading…</p>}
 
@@ -198,11 +191,11 @@ export default function App() {
           <>
             <div className="kpis">
               {[
-                ["Total ads", s.total_ads.toLocaleString()],
-                ["Average price", lakh(s.average_price)],
-                ["Median price", lakh(s.median_price)],
-                ["Brands", s.brands],
-                ["Cities", s.cities],
+                ["Total ads", <CountUp value={s.total_ads} />],
+                ["Average price", <CountUp value={s.average_price} format={lakh} />],
+                ["Median price", <CountUp value={s.median_price} format={lakh} />],
+                ["Brands", <CountUp value={s.brands} />],
+                ["Cities", <CountUp value={s.cities} />],
               ].map(([label, value]) => (
                 <div className="kpi" key={label}>
                   <span>{label}</span>
@@ -213,8 +206,8 @@ export default function App() {
             <div className="card" style={{ marginBottom: 18 }}>
               <h2>Know a fair price before you buy or sell</h2>
               <p>
-                GaariGuru studies used car ads from PakWheels, shows market
-                patterns and estimates an asking price.
+                GaariGuru studies used car ads from PakWheels,
+                shows market patterns and estimates an asking price.
               </p>
               <h2>Key findings from all ads</h2>
               <ul>

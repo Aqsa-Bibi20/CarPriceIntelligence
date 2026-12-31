@@ -3,31 +3,16 @@ const DATASET =
   "https://www.kaggle.com/datasets/danishjmeo/pakistan-used-cars-dataset-prices-and-specs-2026";
 
 const CHARTS = [
-  [
-    "01_price_distribution",
-    "Price distribution",
-    "Prices are right-skewed: most cars are below 1 crore, with a few very expensive ones.",
-  ],
-  [
-    "02_brands",
-    "Brands",
-    "Toyota, Suzuki and Honda have the most ads. Haval has the highest median price among the top 10.",
-  ],
-  [
-    "03_price_factors",
-    "What relates to price",
-    "Correlation with price: engine size 0.63, car age -0.33, mileage -0.27. This does not prove cause.",
-  ],
-  [
-    "04_city_fuel_transmission",
-    "City, fuel and transmission",
-    "Rawalpindi and Sargodha are lower than the other top cities. Automatic cars have a higher median than manual.",
-  ],
-  [
-    "05_models",
-    "Popular models",
-    "Among the 10 most listed models, Yaris has the highest median price and Mehran the lowest.",
-  ],
+  ["01_price_distribution", "Car prices",
+    "Most cars cost less than 1 crore. Only a few cars are very expensive."],
+  ["02_brands", "Brands",
+    "Toyota, Suzuki and Honda have the most ads. Among the top 10, Haval has the highest middle price."],
+  ["03_price_factors", "What changes the price",
+    "Cars with bigger engines usually cost more. Older and more driven cars usually cost less."],
+  ["04_city_fuel_transmission", "City, fuel and gear type",
+    "Automatic cars usually cost more than manual cars. CNG and LPG cars are cheaper."],
+  ["05_models", "Popular models",
+    "Among the 10 most listed models, Yaris has the highest middle price and Mehran the lowest."],
 ];
 
 const DICTIONARY = [
@@ -77,8 +62,8 @@ export function About() {
         <h2>About GaariGuru</h2>
         <p>
           Buyers and sellers in Pakistan often do not know a fair price for a
-          used car. GaariGuru shows market patterns and estimates an asking
-          price.
+          used car. GaariGuru shows market patterns and estimates
+          an asking price.
         </p>
         <h2>Data</h2>
         <p>

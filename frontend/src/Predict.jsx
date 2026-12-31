@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { PriceMeter } from "./Fx.jsx";
+
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const lakh = (v) => `${(v / 100000).toFixed(1)} lakh`;
@@ -91,7 +93,15 @@ export default function Predict() {
     </label>
   );
 
-  const diff = price && asking ? ((Number(asking) - price) / price) * 100 : null;
+  const rawAsking = asking !== "" && Number(asking) > 0 ? Number(asking) : null;
+  const effectiveAsking =
+    rawAsking !== null && price && rawAsking < 10000 && price >= 100000
+      ? rawAsking * 100000
+      : rawAsking;
+  const diff =
+    price && effectiveAsking !== null
+      ? ((effectiveAsking - price) / price) * 100
+      : null;
 
   return (
     <main className="page">
@@ -108,18 +118,28 @@ export default function Predict() {
           {number("mileage_km", "Mileage (km)")}
           {number("engine_cc", "Engine (cc)")}
           <label>
-            Ad's asking price (PKR, optional)
-            <input type="number" value={asking} onChange={(e) => setAsking(e.target.value)} />
+            Ad's asking price (PKR or lakh, optional)
+            <input
+              type="number"
+              placeholder="e.g. 3200000 or 32"
+              value={asking}
+              onChange={(e) => setAsking(e.target.value)}
+            />
           </label>
           <button onClick={submit}>Estimate price</button>
         </div>
         {error && <p className="error">{error}</p>}
         {price && <p className="price">Estimated: {lakh(price)}</p>}
+        {diff !== null && <PriceMeter diff={diff} />}
         {diff !== null && (
           <p>
-            <strong>Is this ad overpriced? </strong>
-            The asking price is {Math.abs(diff).toFixed(0)}% {diff >= 0 ? "above" : "below"} the estimate
-            {Math.abs(diff) <= 10 ? " (close to it)." : "."}
+            <strong>Asking price status: </strong>
+            Comparing asking price ({lakh(effectiveAsking)}) against estimate ({lakh(price)}):{" "}
+            {Math.abs(diff) <= 10
+              ? `around the estimate (${Math.abs(diff).toFixed(0)}% ${diff >= 0 ? "above" : "below"}).`
+              : diff > 10
+              ? `higher/above the estimate by ${Math.abs(diff).toFixed(0)}%.`
+              : `lower/below the estimate by ${Math.abs(diff).toFixed(0)}%.`}
           </p>
         )}
         <p className="note">

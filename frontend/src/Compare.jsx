@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 
+import "./Fx.css";
+
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const lakh = (v) => (v == null ? "–" : `${(v / 100000).toFixed(1)} lakh`);
 const get = (path) => fetch(API + path).then((r) => { if (!r.ok) throw new Error(); return r.json(); });
 
-function CarPicker({ title, options, onResult }) {
+function CarPicker({ title, options, onResult, win }) {
   const [car, setCar] = useState({ brand: "", model: "", year: "" });
   const [models, setModels] = useState([]);
   const [stats, setStats] = useState(null);
@@ -50,7 +52,7 @@ function CarPicker({ title, options, onResult }) {
   );
 
   return (
-    <section className="card">
+    <section className={win ? "card win" : "card"}>
       <h2>{title}</h2>
       <div className="filters">
         {select("brand", "Brand", options.brand)}
@@ -88,11 +90,13 @@ export default function Compare() {
     }
   }
 
+  const both = a?.total_ads && b?.total_ads && a.median_price !== b.median_price;
+
   return (
     <main className="page">
-      <div className="grid">
-        <CarPicker title="Car 1" options={options} onResult={setA} />
-        <CarPicker title="Car 2" options={options} onResult={setB} />
+      <div className="grid versus">
+        <CarPicker title="Car 1" options={options} onResult={setA} win={both && a.median_price < b.median_price} />
+        <CarPicker title="Car 2" options={options} onResult={setB} win={both && b.median_price < a.median_price} />
       </div>
       <section className="card">
         <strong>{verdict}</strong>

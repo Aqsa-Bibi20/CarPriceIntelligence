@@ -5,14 +5,16 @@ import App from "./App.jsx";
 import Explore from "./Explore.jsx";
 import Predict from "./Predict.jsx";
 import Compare from "./Compare.jsx";
-import { About } from "./Info.jsx";
+import { Insights, About } from "./Info.jsx";
 import Assistant from "./Assistant.jsx";
+import Hero from "./Hero.jsx";
 
 const PAGES = {
   Overview: App,
   "Explore Data": Explore,
   Predictions: Predict,
   Compare,
+  "EDA and Insights": Insights,
   About,
 };
 
@@ -249,6 +251,7 @@ function Shell() {
           </button>
         ))}
       </nav>
+      <Hero page={page} />
       <Page />
       {chatOpen && (
         <div className="chat-popup">
