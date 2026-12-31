@@ -165,7 +165,7 @@ export default function App() {
     <>
       <header className="hero-banner">
         <span className="hero-eyebrow">PAKISTAN USED CAR MARKET</span>
-        <h1>Car Price Intelligence</h1>
+        <h1>GaariGuru</h1>
         <p>
           Asking price intelligence, model trends &amp; fair valuation insights
           across 193 cities.
@@ -213,8 +213,8 @@ export default function App() {
             <div className="card" style={{ marginBottom: 18 }}>
               <h2>Know a fair price before you buy or sell</h2>
               <p>
-                Car Price Intelligence studies used car ads from PakWheels,
-                shows market patterns and estimates an asking price.
+                GaariGuru studies used car ads from PakWheels, shows market
+                patterns and estimates an asking price.
               </p>
               <h2>Key findings from all ads</h2>
               <ul>

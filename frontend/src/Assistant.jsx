@@ -38,7 +38,7 @@ export default function Assistant() {
   return (
     <main className="page">
       <section className="card" style={{ marginBottom: 16 }}>
-        <h2>Ask the Car Price Intelligence assistant</h2>
+        <h2>Ask the GaariGuru assistant</h2>
         <p className="note">
           Ask about checking a used car, ownership transfer, token tax or our
           data.

@@ -74,11 +74,11 @@ export function About() {
   return (
     <main className="page">
       <section className="card" style={gap}>
-        <h2>About Car Price Intelligence</h2>
+        <h2>About GaariGuru</h2>
         <p>
           Buyers and sellers in Pakistan often do not know a fair price for a
-          used car. Car Price Intelligence shows market patterns and estimates
-          an asking price.
+          used car. GaariGuru shows market patterns and estimates an asking
+          price.
         </p>
         <h2>Data</h2>
         <p>
