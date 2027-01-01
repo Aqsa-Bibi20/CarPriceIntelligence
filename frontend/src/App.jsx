@@ -52,9 +52,9 @@ function PriceBars({ rows, name, color }) {
   return (
     <ResponsiveContainer width="100%" height={320}>
       <BarChart data={rows} layout="vertical" margin={{ left: 20 }}>
-        <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-        <XAxis type="number" tickFormatter={(v) => Math.round(v / 100000)} />
-        <YAxis type="category" dataKey={name} width={90} />
+        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="rgba(148, 163, 184, 0.22)" />
+        <XAxis type="number" tickFormatter={(v) => Math.round(v / 100000)} stroke="#94a3b8" />
+        <YAxis type="category" dataKey={name} width={90} stroke="#cbd5e1" />
         <Tooltip formatter={(v) => [lakh(v), "Median price"]} />
         <Bar dataKey="median" fill={color} radius={[0, 6, 6, 0]} />
       </BarChart>
@@ -229,7 +229,7 @@ export default function App() {
                 title="Price by brand (most listed)"
                 note={finding(data.brand, "brand")}
               >
-                <PriceBars rows={data.brand} name="brand" color="#0d9488" />
+                <PriceBars rows={data.brand} name="brand" color="#10b981" />
               </Card>
               <Card
                 title="Price by city (most listed)"
@@ -249,11 +249,11 @@ export default function App() {
             >
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={data.year}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="year" />
-                  <YAxis tickFormatter={(v) => v / 100000} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.22)" />
+                  <XAxis dataKey="year" stroke="#94a3b8" />
+                  <YAxis tickFormatter={(v) => v / 100000} stroke="#94a3b8" />
                   <Tooltip formatter={(v) => [lakh(v), "Median price"]} />
-                  <Line dataKey="median" stroke="#4f46e5" strokeWidth={3} />
+                  <Line dataKey="median" stroke="#10b981" strokeWidth={3} dot={{ r: 3, fill: "#34d399" }} activeDot={{ r: 6, fill: "#10b981" }} />
                 </LineChart>
               </ResponsiveContainer>
             </Card>

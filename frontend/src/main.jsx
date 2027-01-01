@@ -27,13 +27,13 @@ nav {
   gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
-  background: #0f172a;
+  background: #071318;
   padding: 12px;
-  border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.25);
 }
 
 nav button {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(11, 31, 36, 0.75);
   color: #cbd5e1;
   font-weight: 500;
   padding: 8px 18px;
@@ -49,24 +49,24 @@ nav button:hover {
   font-weight: 700;
   color: #ffffff;
   transform: translateY(-2px) scale(1.06);
-  border-color: #22d3ee;
-  background: rgba(34, 211, 238, 0.14);
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.16);
   box-shadow:
-    0 0 10px rgba(34, 211, 238, 0.75),
-    0 0 22px rgba(168, 85, 247, 0.5),
-    inset 0 0 8px rgba(34, 211, 238, 0.3);
+    0 0 10px rgba(16, 185, 129, 0.75),
+    0 0 22px rgba(52, 211, 153, 0.4),
+    inset 0 0 8px rgba(16, 185, 129, 0.3);
 }
 
 /* جو ٹیب سلیکٹ ہو (Active Tab) */
 nav button.on {
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(120deg, rgba(13, 148, 136, 0.35), rgba(34, 211, 238, 0.22));
-  border-color: #22d3ee;
+  background: linear-gradient(120deg, rgba(5, 150, 105, 0.45), rgba(16, 185, 129, 0.25));
+  border-color: #10b981;
   box-shadow:
-    0 0 12px rgba(34, 211, 238, 0.85),
-    0 0 26px rgba(34, 211, 238, 0.55),
-    inset 0 0 10px rgba(34, 211, 238, 0.35);
+    0 0 12px rgba(16, 185, 129, 0.85),
+    0 0 26px rgba(52, 211, 153, 0.5),
+    inset 0 0 10px rgba(16, 185, 129, 0.35);
 }
 
 .page { margin-top: 24px; }
@@ -94,17 +94,17 @@ button:disabled { opacity: 0.4; }
 
 @keyframes neon-breathe {
   0%, 100% {
-    box-shadow: 0 0 14px rgba(34, 211, 238, 0.72), 0 0 30px rgba(168, 85, 247, 0.52);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.75), 0 0 28px rgba(52, 211, 153, 0.45);
   }
   50% {
-    box-shadow: 0 0 22px rgba(34, 211, 238, 0.95), 0 0 42px rgba(236, 72, 153, 0.72);
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.95), 0 0 38px rgba(16, 185, 129, 0.65);
   }
 }
 
 .ai-launcher {
   position: fixed; right: 24px; bottom: 24px; z-index: 50;
   padding: 2.5px; border-radius: 999px; border: none; cursor: pointer;
-  background: linear-gradient(120deg, #22d3ee, #a855f7, #ec4899, #22d3ee);
+  background: linear-gradient(120deg, #10b981, #34d399, #059669, #10b981);
   background-size: 260% 260%;
   animation: neon-sweep 3.2s ease infinite, neon-breathe 2.4s ease-in-out infinite;
   transition: transform 0.2s ease;
@@ -115,8 +115,8 @@ button:disabled { opacity: 0.4; }
 .ai-launcher-core {
   display: flex; align-items: center; gap: 9px;
   padding: 12px 20px; border-radius: 999px;
-  background: radial-gradient(circle at 25% 25%, #1e293b, #050816 80%);
-  color: #e0f2fe; font-size: 0.98rem; font-weight: 700; letter-spacing: 0.3px;
+  background: radial-gradient(circle at 25% 25%, #0d2b28, #071318 80%);
+  color: #ecfdf5; font-size: 0.98rem; font-weight: 700; letter-spacing: 0.3px;
   white-space: nowrap;
 }
 
@@ -129,7 +129,7 @@ button:disabled { opacity: 0.4; }
 
 .chat-popup-head {
   position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between;
-  align-items: center; padding: 11px 14px; background: #0f172a; color: white;
+  align-items: center; padding: 11px 14px; background: #071318; color: white;
   border-radius: 18px 18px 0 0; font-weight: 600;
 }
 
@@ -149,15 +149,15 @@ button:disabled { opacity: 0.4; }
   transform: translateY(-4px) scale(1.04);
   border-color: #22d3ee !important;
   box-shadow:
-    0 0 12px rgba(34, 211, 238, 0.75),
-    0 0 26px rgba(168, 85, 247, 0.45),
-    inset 0 0 8px rgba(34, 211, 238, 0.2) !important;
+    0 0 12px rgba(16, 185, 129, 0.72),
+    0 0 24px rgba(52, 211, 153, 0.35),
+    inset 0 0 8px rgba(16, 185, 129, 0.2) !important;
 }
 
 /* کرسر لے جانے پر اندر موجود نمبر کی چمک اور بولڈ ہونا */
 .kpi:hover strong {
-  color: #0891b2;
-  text-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+  color: #059669;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
   transition: color 0.25s ease, text-shadow 0.25s ease;
 }
   .hero-banner {
@@ -226,7 +226,7 @@ function AiIcon({ open }) {
       </defs>
       <path
         d="M12 2.5l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-2.2L12 2.5z"
-        fill="#22d3ee"
+        fill="#34d399"
         filter="url(#neonGlow)"
       />
     </svg>
